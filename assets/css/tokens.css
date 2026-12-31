@@ -1,0 +1,20 @@
+/* Cores do logo e do site atual */
+:root {
+  --cream: #FFF3E8;
+  --graphite: #373435;
+  --terracotta: #C76338;
+  --terracotta-deep: #A44E29; /* botões: contraste com texto claro */
+  --olive: #575334;
+  --mustard: #C18C3E;
+  --wood: #B98E4B;
+  --wood-dark: #94723B;
+  --mist: #C4D2D3;
+
+  --font-display: 'Poppins', system-ui, sans-serif;
+  --font-body: 'Open Sans', system-ui, sans-serif;
+
+  --container: 1280px;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-curtain: cubic-bezier(.77, 0, .175, 1);
+}

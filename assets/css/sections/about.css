@@ -1,0 +1,39 @@
+/* Nosso espaço: fotos em blocos inclinados, como as letras do logo */
+.about { background: var(--olive); color: var(--cream); padding-block: clamp(4.5rem, 10vw, 8rem); overflow: hidden; }
+.about__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; }
+.about__title { font: 700 clamp(2.25rem, 4.4vw, 3.75rem)/1.1 var(--font-display); letter-spacing: -.03em; max-width: 14ch; text-wrap: balance; }
+.about__text { max-width: 48ch; }
+.about__text p + p { margin-top: 1rem; }
+
+.about__gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); margin-top: clamp(3rem, 6vw, 5rem); }
+.photo { --tilt: -1.5deg; position: relative; aspect-ratio: 3 / 2; rotate: var(--tilt); transition: rotate .6s var(--ease-out), scale .6s var(--ease-out); }
+.photo:nth-child(2) { --tilt: 1.25deg; }
+.photo:nth-child(3) { --tilt: 1deg; }
+.photo:nth-child(4) { --tilt: -1.25deg; }
+.photo:hover { rotate: 0deg; scale: 1.04; z-index: 1; }
+.photo__frame { position: relative; height: 100%; border-radius: 6px; overflow: hidden; background: var(--c); color: var(--ink, var(--graphite)); display: grid; place-items: end start; border: 6px solid var(--c); }
+.photo:nth-child(1) .photo__frame { --c: var(--mist); }
+.photo:nth-child(2) .photo__frame { --c: var(--terracotta-deep); --ink: var(--cream); }
+.photo:nth-child(3) .photo__frame { --c: var(--mustard); }
+.photo:nth-child(4) .photo__frame { --c: var(--cream); }
+.photo:nth-child(4) img { object-position: center 35%; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo span { position: relative; z-index: 1; margin: .75rem; padding: .4rem .85rem; border-radius: 99px; background: var(--cream); color: var(--graphite); font: 600 .875rem/1.3 var(--font-display); }
+/* Lanterna sobre a foto */
+.photo__frame::after { content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .3s; background: radial-gradient(180px circle at var(--x, 50%) var(--y, 50%), rgb(255 255 255 / .35), transparent 70%); }
+.photo:hover .photo__frame::after { opacity: 1; }
+
+/* Revelação ao rolar (só com JavaScript) */
+.js [data-reveal] .photo__frame { clip-path: inset(100% 0 0 0); transition: clip-path 1.1s var(--ease-curtain); }
+.js [data-reveal].is-visible .photo__frame { clip-path: inset(0); }
+.photo:nth-child(2) .photo__frame { transition-delay: .12s; }
+.photo:nth-child(3) .photo__frame { transition-delay: .24s; }
+.photo:nth-child(4) .photo__frame { transition-delay: .36s; }
+
+@media (max-width: 860px) {
+  .about__head { grid-template-columns: 1fr; }
+  .about__gallery { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] .photo__frame { clip-path: none; }
+}

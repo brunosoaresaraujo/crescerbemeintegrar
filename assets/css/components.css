@@ -1,0 +1,58 @@
+/* Botão pílula com feixe de borda no hover */
+@property --beam { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.btn {
+  position: relative; display: inline-flex; padding: 1.05rem 1.9rem; border-radius: 99px;
+  background: var(--terracotta-deep); color: var(--cream);
+  font: 600 1rem/1 var(--font-display); text-decoration: none;
+  transition: transform .4s var(--ease-out), background .3s;
+}
+.btn::after {
+  content: ''; position: absolute; inset: -5px; border-radius: inherit; padding: 2px; opacity: 0;
+  background: conic-gradient(from var(--beam), transparent 65%, var(--mustard), var(--terracotta));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; transition: opacity .3s;
+}
+.btn:hover { transform: translateY(-2px); background: #8F4222; }
+.btn:hover::after, .btn:focus-visible::after { opacity: 1; animation: beam 1.8s linear infinite; }
+@keyframes beam { to { --beam: 360deg; } }
+
+/* Entrada com desfoque */
+.js .reveal { animation: reveal 1s var(--ease-out) var(--d, 0s) both; }
+@keyframes reveal { from { opacity: 0; transform: translateY(24px); filter: blur(8px); } }
+
+/* Texto letra por letra */
+.word { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding: 0 .06em .14em; margin: 0 -.06em -.14em; }
+.char { display: inline-block; animation: char-up .8s var(--ease-out) calc(.45s + var(--i) * 28ms) both; }
+@keyframes char-up { from { transform: translateY(-115%); } }
+
+/* Abertura em colunas */
+.intro { display: none; }
+.js .intro { position: fixed; inset: 0; z-index: 50; display: grid; grid-template-columns: repeat(5, 1fr); pointer-events: none; }
+.intro i { background: var(--c); animation: curtain .9s var(--ease-curtain) calc(var(--n) * 70ms + .1s) forwards; }
+.intro i:nth-child(1) { --c: var(--mist); --n: 0; }
+.intro i:nth-child(2) { --c: var(--terracotta); --n: 1; }
+.intro i:nth-child(3) { --c: var(--olive); --n: 2; }
+.intro i:nth-child(4) { --c: var(--mustard); --n: 3; }
+.intro i:nth-child(5) { --c: var(--mist); --n: 4; }
+@keyframes curtain { to { clip-path: inset(0 0 100% 0); } }
+
+/* Mesmo padrão de entrada da hero, disparado ao rolar */
+.js .rise { opacity: 0; }
+.js .rise.is-visible { opacity: 1; animation: reveal 1s var(--ease-out) var(--d, 0s) both; }
+.js [data-split]:not(.hero__title) .char { animation: none; transform: translateY(-115%); }
+.js [data-split].is-visible:not(.hero__title) .char { transform: none; animation: char-up .8s var(--ease-out) calc(var(--i) * 22ms) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .rise { opacity: 1; }
+  html { scroll-behavior: auto; }
+  .js .intro { display: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* WhatsApp flutuante */
+.float-wa { position: fixed; right: clamp(1rem, 2.5vw, 2rem); bottom: clamp(1rem, 2.5vw, 2rem); z-index: 40; display: flex; align-items: center; gap: .65rem; height: 60px; padding: 0 1.4rem; border-radius: 99px; background: #13804A; color: #fff; font: 600 1rem var(--font-display); text-decoration: none; box-shadow: 0 10px 28px rgb(55 52 53 / .3); transition: scale .3s var(--ease-out); }
+.float-wa:hover { scale: 1.06; }
+.float-wa svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.float-wa::after { content: ''; position: absolute; inset: 0; border: 2px solid #13804A; border-radius: inherit; pointer-events: none; animation: ping 2.4s ease-out 3s 3; opacity: 0; }
+@keyframes ping { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(1.25, 1.5); } }
+@media (max-width: 480px) { .float-wa { width: 60px; padding: 0; justify-content: center; } .float-wa span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }

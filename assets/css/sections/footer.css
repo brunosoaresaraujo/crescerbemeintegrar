@@ -1,0 +1,25 @@
+/* Rodapé / Fale conosco */
+.footer { background: var(--graphite); color: var(--cream); padding-block: clamp(4.5rem, 9vw, 7rem) 6.5rem; overflow: hidden; }
+.footer__inner { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3.5rem clamp(2rem, 6vw, 6rem); align-items: center; }
+.footer__title { font: 700 clamp(2.25rem, 4.4vw, 3.75rem)/1.1 var(--font-display); letter-spacing: -.03em; max-width: 14ch; text-wrap: balance; }
+.footer__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; margin-top: 3rem; list-style: none; }
+.footer__list h3 { display: flex; align-items: center; gap: .6rem; font: 600 1rem var(--font-display); color: var(--mist); }
+/* marcador em formato de folha */
+.footer__list h3::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--c, #C6C479); box-shadow: 2px 2px 0 rgb(0 0 0 / .25); }
+.footer__list li:nth-child(2) { --c: #A7B57A; }
+.footer__list li:nth-child(3) { --c: var(--terracotta); }
+.footer__list li:nth-child(4) { --c: var(--mustard); }
+.footer__list p, .footer__list address { margin-top: .35rem; font-style: normal; }
+.footer a { text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.footer a:hover { color: #DEDC97; }
+.footer :focus-visible { outline-color: var(--cream); }
+
+.footer__map { padding: 8px; border-radius: 10px; background: var(--mustard); rotate: 1.5deg; transition: rotate .6s var(--ease-out); }
+.footer__map:hover, .footer__map:focus-within { rotate: 0deg; }
+.footer__map iframe { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 4px; background: var(--mist); }
+
+.footer__legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; padding-top: 2rem; border-top: 1px solid rgb(255 243 232 / .2); font-size: .875rem; }
+.footer__legal nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+
+@media (max-width: 860px) { .footer__inner { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .footer__list { grid-template-columns: 1fr; } }

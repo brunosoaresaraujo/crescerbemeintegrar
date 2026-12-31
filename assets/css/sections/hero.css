@@ -1,0 +1,44 @@
+.header { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
+.header__logo img { width: clamp(130px, 14vw, 190px); }
+.header__nav { display: flex; gap: clamp(1rem, 3vw, 2.5rem); font: 500 .95rem var(--font-display); }
+.header__nav a { text-decoration: none; padding: .35rem 0; background: linear-gradient(var(--terracotta) 0 0) left bottom / 0 2px no-repeat; transition: background-size .35s var(--ease-out); }
+.header__nav a:hover { background-size: 100% 2px; }
+
+/* Altura limitada: em telas altas ou com zoom reduzido a hero não se estica */
+.hero { position: relative; display: grid; min-height: clamp(640px, 100svh, 880px); overflow: hidden; border-bottom: 3px solid var(--wood); isolation: isolate; }
+.hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; padding-block: 9rem 3rem; }
+/* Luz suave que acompanha o cursor */
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(420px circle at var(--mx, 70%) var(--my, 40%), rgb(255 255 255 / .75), transparent 70%); }
+.hero__content { position: relative; z-index: 2; }
+.hero__title { font: 700 clamp(2.75rem, 6.2vw, 5.5rem)/1.04 var(--font-display); letter-spacing: -.035em; color: var(--olive); max-width: 12ch; text-wrap: balance; }
+.hero__text { max-width: 46ch; margin-top: 1.75rem; }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2rem; }
+.hero__place { font: 500 .95rem var(--font-display); color: var(--olive); }
+.doctors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 36rem; margin-top: 3rem; }
+.doctor { display: flex; align-items: center; gap: .875rem; font-size: .875rem; line-height: 1.45; }
+.doctor img { flex: none; width: 64px; height: 64px; border-radius: 50%; }
+.doctor strong { display: block; font: 600 .95rem var(--font-display); }
+
+/* Árvore */
+.hero__art { position: absolute; right: 0; bottom: 0; width: 54%; height: 88%; }
+.tree { width: 100%; height: 100%; overflow: visible; }
+.branch { fill: none; stroke: var(--wood); stroke-width: var(--w); stroke-linecap: round; }
+.branch.dark { stroke: var(--wood-dark); }
+.js .branch { stroke-dasharray: 1 2; animation: draw 1.1s var(--ease-out) var(--t) both; }
+@keyframes draw { from { stroke-dashoffset: 1.05; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
+.leaf { translate: var(--px, 0) var(--py, 0); }
+.leaf__sway { animation: sway var(--dur) ease-in-out var(--phase) infinite alternate; }
+.leaf__pop { transform-box: fill-box; transform-origin: center; cursor: pointer; animation: pop .8s cubic-bezier(.34, 1.56, .64, 1) var(--t) both; }
+@keyframes pop { from { transform: scale(0); } }
+@keyframes sway { from { transform: translate(-3px, -4px); } to { transform: translate(3px, 4px); } }
+
+@media (max-width: 1100px) {
+  .doctors { grid-template-columns: 1fr; gap: 1rem; }
+}
+
+@media (max-width: 860px) {
+  .header { flex-direction: column; align-items: flex-start; }
+  .header__nav { width: 100%; justify-content: space-between; font-size: .875rem; }
+  .hero__inner { grid-template-columns: 1fr; padding-block: 12.5rem 0; }
+  .hero__art { position: relative; width: calc(100% + var(--gutter)); height: auto; aspect-ratio: 700 / 720; justify-self: end; margin: 2rem calc(var(--gutter) * -1) 0 0; }
+}

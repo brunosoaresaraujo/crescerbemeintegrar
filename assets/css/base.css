@@ -1,0 +1,7 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--graphite); font: 400 1.0625rem/1.7 var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+.container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+:focus-visible { outline: 3px solid var(--olive); outline-offset: 4px; }
